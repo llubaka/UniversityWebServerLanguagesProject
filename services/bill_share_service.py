@@ -2,8 +2,6 @@ from models.db_models import BillShare
 from models.dtos import BillShareRead, BillShareCreate
 from sqlalchemy.orm import Session
 
-# CRUD функции за BillShare
-
 def get_bill_share(db: Session, bill_share_id: int):
     return db.query(BillShare).filter(BillShare.id == bill_share_id).first()
 

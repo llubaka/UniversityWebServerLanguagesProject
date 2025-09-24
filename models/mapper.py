@@ -1,8 +1,6 @@
 from models.db_models import User, Product, Table, Order, OrderItem, Bill, BillShare
 from models.dtos import *
 
-# Mapper functions between DTOs and ORM models
-
 def user_model_from_create(dto: UserCreate) -> User:
     return User(username=dto.username, email=dto.email, hashed_password="", is_active=True)
 

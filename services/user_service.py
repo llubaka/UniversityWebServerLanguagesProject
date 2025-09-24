@@ -40,3 +40,11 @@ def delete_user(db: Session, user_id: int):
         db.delete(db_user)
         db.commit()
     return db_user
+
+def toggle_user_active_status(db: Session, user_id: int, is_active: bool):
+    db_user = get_user(db, user_id)
+    if db_user:
+        db_user.is_active = 1 if is_active else 0
+        db.commit()
+        db.refresh(db_user)
+    return db_user

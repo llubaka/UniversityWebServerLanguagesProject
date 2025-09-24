@@ -2,8 +2,6 @@ from models.db_models import Order
 from models.dtos import OrderRead, OrderCreate
 from sqlalchemy.orm import Session
 
-# CRUD функции за Order
-
 def get_order(db: Session, order_id: int):
     return db.query(Order).filter(Order.id == order_id).first()
 

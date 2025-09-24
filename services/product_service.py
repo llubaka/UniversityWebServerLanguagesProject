@@ -2,10 +2,6 @@ from models.db_models import Product
 from models.dtos import ProductRead, ProductCreate
 from sqlalchemy.orm import Session
 
-# Product CRUD service
-
-# CRUD функции за Product
-
 def get_product(db: Session, product_id: int):
     return db.query(Product).filter(Product.id == product_id).first()
 

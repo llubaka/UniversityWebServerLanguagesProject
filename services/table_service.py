@@ -2,8 +2,6 @@ from models.db_models import Table
 from models.dtos import TableRead, TableCreate
 from sqlalchemy.orm import Session
 
-# CRUD функции за Table
-
 def get_table(db: Session, table_id: int):
     return db.query(Table).filter(Table.id == table_id).first()
 

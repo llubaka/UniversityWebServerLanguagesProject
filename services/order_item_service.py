@@ -2,8 +2,6 @@ from models.db_models import OrderItem
 from models.dtos import OrderItemRead, OrderItemCreate
 from sqlalchemy.orm import Session
 
-# CRUD функции за OrderItem
-
 def get_order_item(db: Session, order_item_id: int):
     return db.query(OrderItem).filter(OrderItem.id == order_item_id).first()
 

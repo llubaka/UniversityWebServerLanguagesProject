@@ -2,8 +2,6 @@ from models.db_models import Bill
 from models.dtos import BillRead, BillCreate
 from sqlalchemy.orm import Session
 
-# CRUD функции за Bill
-
 def get_bill(db: Session, bill_id: int):
     return db.query(Bill).filter(Bill.id == bill_id).first()
 

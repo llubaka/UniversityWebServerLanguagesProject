@@ -2,8 +2,6 @@ from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime
 
-# Pydantic DTO classes for input/output
-
 class UserBase(BaseModel):
     username: str
     email: str
