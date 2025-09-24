@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime
+from models.enums import UserRole
 
 class UserBase(BaseModel):
     username: str
@@ -8,10 +9,12 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str
+    role: UserRole = UserRole.BASIC
 
 class UserRead(UserBase):
     id: int
     is_active: Optional[bool] = True
+    role: UserRole
 
 class ProductBase(BaseModel):
     name: str

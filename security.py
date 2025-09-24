@@ -2,6 +2,7 @@
 import bcrypt
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
+from models.enums import UserRole
 
 SECRET_KEY = "your_secret_key_here"
 ALGORITHM = "HS256"
@@ -26,3 +27,16 @@ def decode_access_token(token: str):
         return payload
     except JWTError:
         return None
+
+def create_user_token_data(user_id: int, username: str, role: str):
+    return {
+        "sub": str(user_id),
+        "username": username,
+        "role": role
+    }
+
+def check_admin_role(token_data: dict) -> bool:
+    return token_data and token_data.get("role") == UserRole.ADMIN.value
+
+def check_basic_role(token_data: dict) -> bool:
+    return token_data and token_data.get("role") in [role.value for role in UserRole]

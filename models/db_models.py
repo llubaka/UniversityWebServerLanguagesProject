@@ -1,7 +1,8 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, DateTime, Enum
 from sqlalchemy.orm import relationship
 from database import metadata
 from sqlalchemy.ext.declarative import declarative_base
+from models.enums import UserRole
 
 Base = declarative_base(metadata=metadata)
 
@@ -12,6 +13,7 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     is_active = Column(Integer, default=1)
+    role = Column(Enum(UserRole), nullable=False, default=UserRole.BASIC)
 
 class Product(Base):
     __tablename__ = "products"
