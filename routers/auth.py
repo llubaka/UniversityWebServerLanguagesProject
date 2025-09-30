@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database import engine
-from models.dtos import UserCreate
+from models.dtos import UserCreate, UserRead
 from services.auth_service import register_user, login_user
+from dependencies import get_current_user
 
 from sqlalchemy.orm import sessionmaker
 
@@ -16,10 +17,15 @@ def get_db():
     finally:
         db.close()
 
-@router.post("/register")
-async def register(user: UserCreate, db: Session = Depends(get_db)):
+@router.post("/register", response_model=UserRead)
+async def register(user: UserCreate, db: Session = Depends(get_db), current_user: UserRead = Depends(get_current_user)):
+    if current_user.role.value != "Admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Only administrators can register new users"
+        )
     db_user = await register_user(db, user)
-    return {"id": db_user.id, "username": db_user.username, "email": db_user.email}
+    return db_user
 
 @router.post("/login")
 async def login(form_data: UserCreate, db: Session = Depends(get_db)):

@@ -2,10 +2,10 @@ from models.db_models import User, Product, Table, Order, OrderItem, Bill, BillS
 from models.dtos import *
 
 def user_model_from_create(dto: UserCreate) -> User:
-    return User(username=dto.username, email=dto.email, hashed_password="", is_active=True)
+    return User(username=dto.username, email=dto.email, hashed_password="", is_active=True, role=dto.role)
 
 def user_dto_from_model(model: User) -> UserRead:
-    return UserRead(id=model.id, username=model.username, email=model.email, is_active=model.is_active)
+    return UserRead(id=model.id, username=model.username, email=model.email, is_active=model.is_active, role=model.role)
 
 def product_model_from_create(dto: ProductCreate) -> Product:
     return Product(name=dto.name, price=dto.price)
